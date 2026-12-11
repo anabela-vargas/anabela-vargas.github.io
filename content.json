@@ -173,19 +173,15 @@
   "contato": {
     "rotulo": "Contato",
     "titulo": "Vamos fazer algo *bonito* juntos?",
-    "email": "email@exemplo.com",
+    "email": "belamvargas@gmail.com",
     "redes": [
       {
         "nome": "Instagram",
-        "url": ""
+        "url": "https://www.instagram.com/anavargass.__?gwpx=Zm9rNWkyMHNkMHE2&utm_source=qr"
       },
       {
-        "nome": "Vimeo",
-        "url": ""
-      },
-      {
-        "nome": "Letterboxd",
-        "url": ""
+        "nome": "LinkedIn",
+        "url": "https://www.linkedin.com/in/anabela-vargas-442900381"
       }
     ]
   }
