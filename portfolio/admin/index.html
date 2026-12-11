@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ENTRAR -->
+<main class="login" id="login">
+  <form class="login-card" id="login-form">
+    <div class="eyebrow">Painel do portfólio</div>
+    <h1>Bem-vinda de <em>volta</em>.</h1>
+    <p class="dica">Os dados ficam salvos só neste navegador. Na primeira vez, siga o passo a passo do README para criar a sua chave.</p>
+    <label>Usuário do GitHub<input name="owner" required autocomplete="username"></label>
+    <label>Repositório<input name="repo" required placeholder="portfolio"></label>
+    <label>Branch<input name="branch" value="main" required></label>
+    <label>Chave de acesso (token)<input name="token" type="password" required placeholder="github_pat_…" autocomplete="current-password"></label>
+    <button class="btn-primario" type="submit">Entrar</button>
+    <p class="erro" id="login-erro"></p>
+  </form>
+</main>
+
+<!-- PAINEL -->
+<div class="app" id="app" hidden>
+  <aside class="lateral">
+    <div class="marca">Painel<em>.</em></div>
+    <nav id="abas"></nav>
+    <div class="lateral-rodape">
+      <a id="ver-site" target="_blank" rel="noopener">Ver site ↗</a>
+      <button class="link" id="sair">Sair</button>
+    </div>
+  </aside>
+  <div class="principal">
+    <header class="barra">
+      <button class="menu-abas" id="menu-abas" aria-label="Seções">☰</button>
+      <div class="estado" id="estado">Tudo publicado</div>
+      <button class="btn-secundario" id="desfazer" hidden>Desfazer</button>
+      <button class="btn-primario" id="publicar" disabled>Publicar alterações</button>
+    </header>
+    <div class="conteudo" id="conteudo"></div>
+  </div>
+</div>
+
+<input type="file" id="arquivo" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
