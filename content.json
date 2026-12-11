@@ -35,12 +35,28 @@
         "capa": "",
         "sinopse": "Uma ou duas frases sobre a história do filme e sobre a proposta visual (luz, cores, movimento de câmera).",
         "creditos": [
-          { "rotulo": "Direção", "valor": "Fulano" },
-          { "rotulo": "Direção de Fotografia", "valor": "Anabela Vargas" },
-          { "rotulo": "Câmera", "valor": "Modelo da câmera" },
-          { "rotulo": "Produção", "valor": "Faculdade / Coletivo" }
+          {
+            "rotulo": "Direção",
+            "valor": "Fulano"
+          },
+          {
+            "rotulo": "Direção de Fotografia",
+            "valor": "Anabela Vargas"
+          },
+          {
+            "rotulo": "Câmera",
+            "valor": "Modelo da câmera"
+          },
+          {
+            "rotulo": "Produção",
+            "valor": "Faculdade / Coletivo"
+          }
         ],
-        "stills": [],
+        "stills": [
+          "img/uploads/mxid5gqpl1i-images-1.jpg",
+          "img/uploads/mxid5gr33gf-images.jpg",
+          "img/uploads/mxid5grjfz0-istockphoto-2161589097-612x612.jpg"
+        ],
         "video": ""
       },
       {
@@ -51,8 +67,14 @@
         "capa": "",
         "sinopse": "Descrição curta do projeto.",
         "creditos": [
-          { "rotulo": "Direção", "valor": "Fulano" },
-          { "rotulo": "Função", "valor": "1ª Assistente de Câmera" }
+          {
+            "rotulo": "Direção",
+            "valor": "Fulano"
+          },
+          {
+            "rotulo": "Função",
+            "valor": "1ª Assistente de Câmera"
+          }
         ],
         "stills": [],
         "video": ""
@@ -65,8 +87,14 @@
         "capa": "",
         "sinopse": "Descrição curta do projeto.",
         "creditos": [
-          { "rotulo": "Direção", "valor": "Fulano" },
-          { "rotulo": "Direção de Fotografia", "valor": "Anabela Vargas" }
+          {
+            "rotulo": "Direção",
+            "valor": "Fulano"
+          },
+          {
+            "rotulo": "Direção de Fotografia",
+            "valor": "Anabela Vargas"
+          }
         ],
         "stills": [],
         "video": ""
@@ -84,16 +112,31 @@
     "foto": "",
     "texto1": "Estudante de Cinema na UNESPAR, apaixonada por câmeras, luz e pelas histórias que uma imagem consegue contar sozinha. Quero ser diretora de fotografia e venho construindo esse caminho set após set.",
     "texto2": "Um parágrafo mais pessoal: como começou a gostar de fotografia, referências...",
-    "kit": ["Câmera 1", "Câmera 2", "Lente favorita", "Iluminação", "Color grading"]
+    "kit": [
+      "Câmera 1",
+      "Câmera 2",
+      "Lente favorita",
+      "Iluminação",
+      "Color grading"
+    ]
   },
   "contato": {
     "rotulo": "Contato",
     "titulo": "Vamos fazer algo *bonito* juntos?",
     "email": "email@exemplo.com",
     "redes": [
-      { "nome": "Instagram", "url": "" },
-      { "nome": "Vimeo", "url": "" },
-      { "nome": "Letterboxd", "url": "" }
+      {
+        "nome": "Instagram",
+        "url": ""
+      },
+      {
+        "nome": "Vimeo",
+        "url": ""
+      },
+      {
+        "nome": "Letterboxd",
+        "url": ""
+      }
     ]
   }
 }
