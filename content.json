@@ -65,23 +65,32 @@
         "video": ""
       },
       {
-        "titulo": "Outro Projeto",
-        "ano": "2024",
+        "titulo": "Videoclipe para a banda Juia",
+        "ano": "2026",
         "tipo": "Videoclipe",
-        "funcao": "Câmera / Assistente de Câmera",
-        "capa": "",
-        "sinopse": "Descrição curta do projeto.",
+        "funcao": "Direção de Fotografia",
+        "capa": "img/uploads/mxizmyh5759-img-4640.jpg",
+        "sinopse": "Em Pós-Produção. Videoclipe realizado com recursos da banda Juia e do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP.",
         "creditos": [
           {
             "rotulo": "Direção",
-            "valor": "Fulano"
+            "valor": "NatGab"
           },
           {
-            "rotulo": "Função",
-            "valor": "1ª Assistente de Câmera"
+            "rotulo": "Direção de Fotografia",
+            "valor": "Anabela Vargas"
           }
         ],
-        "stills": [],
+        "stills": [
+          "img/uploads/mxiznt2u51u-img-4621.jpg",
+          "img/uploads/mxiznt8gf81-dsc0272.jpg",
+          "img/uploads/mxizntcyau1-dsc0146.jpg",
+          "img/uploads/mxiznthi5za-dsc0099.jpg",
+          "img/uploads/mxizntlu6mr-dsc0041.jpg",
+          "img/uploads/mxizntr7qay-img-2316.jpg",
+          "img/uploads/mxizntwira6-img-2162.jpg",
+          "img/uploads/mxiznu275xr-img-2284.jpg"
+        ],
         "video": ""
       },
       {
