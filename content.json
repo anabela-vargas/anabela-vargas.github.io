@@ -28,34 +28,39 @@
     "titulo": "Projetos *selecionados*",
     "itens": [
       {
-        "titulo": "Nome do Curta",
-        "ano": "2025",
+        "titulo": "Noite Sem Lua",
+        "ano": "2026",
         "tipo": "Curta-metragem",
         "funcao": "Direção de Fotografia",
-        "capa": "",
+        "capa": "img/uploads/mxiyyrejs18-noite-sem-lua-stills3-nick-eppinger-120.jpg",
         "sinopse": "Uma ou duas frases sobre a história do filme e sobre a proposta visual (luz, cores, movimento de câmera).",
         "creditos": [
           {
             "rotulo": "Direção",
-            "valor": "Fulano"
+            "valor": "Mônica Moroz"
           },
           {
             "rotulo": "Direção de Fotografia",
             "valor": "Anabela Vargas"
           },
           {
-            "rotulo": "Câmera",
-            "valor": "Modelo da câmera"
+            "rotulo": "Produção",
+            "valor": "Unespar/FAP"
           },
           {
-            "rotulo": "Produção",
-            "valor": "Faculdade / Coletivo"
+            "rotulo": "",
+            "valor": ""
           }
         ],
         "stills": [
-          "img/uploads/mxid5gqpl1i-images-1.jpg",
-          "img/uploads/mxid5gr33gf-images.jpg",
-          "img/uploads/mxid5grjfz0-istockphoto-2161589097-612x612.jpg"
+          "img/uploads/mxiyxa4ove0-noite-sem-lua-stills3-nick-eppinger-120.jpg",
+          "img/uploads/mxiyxan5qvu-noite-sem-lua-stills1-nick-eppinger-010.jpg",
+          "img/uploads/mxiyxb218bj-noite-sem-lua-stills3-nick-eppinger-096.jpg",
+          "img/uploads/mxiyxbiskio-noite-sem-lua-stills2-nick-eppinger-154.jpg",
+          "img/uploads/mxiyxbu7yw5-noite-sem-lua-stills3-nick-eppinger-126.jpg",
+          "img/uploads/mxiyxc94wx6-noite-sem-lua-stills1-nick-eppinger-038.jpg",
+          "img/uploads/mxiyxcazd8n-img-4960.jpg",
+          "img/uploads/mxiyxcfsxkq-img-4460.jpg"
         ],
         "video": ""
       },
