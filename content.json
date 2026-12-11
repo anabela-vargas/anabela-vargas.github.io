@@ -28,33 +28,6 @@
     "titulo": "Projetos *selecionados*",
     "itens": [
       {
-        "titulo": "Arthropoda",
-        "ano": "2025",
-        "tipo": "Curta-metragem documental",
-        "funcao": "Direção de Fotografia",
-        "capa": "img/uploads/mxj0fxezm0y-img-4927.jpg",
-        "sinopse": "Curta-metragem documental universitário, realizado com recursos do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP.",
-        "creditos": [
-          {
-            "rotulo": "Direção",
-            "valor": "Rafaela Cidral"
-          },
-          {
-            "rotulo": "Direção de Fotografia",
-            "valor": "Anabela Vargas"
-          }
-        ],
-        "stills": [
-          "img/uploads/mxj0ggknw5r-img-4929.jpg",
-          "img/uploads/mxj0ggp9sjt-7f6f9449-0d96-4597-8dd2-0422d88f284a.jpg",
-          "img/uploads/mxj0ggr48c3-img-4928.jpg",
-          "img/uploads/mxj0ggrr1d2-bac7d99b-2934-465e-8a74-a80195afc44a-sti.jpg",
-          "img/uploads/mxj0ggs2bdo-1828a459-8b1b-45c7-93f6-c95dd63bf777-sti.jpg",
-          "img/uploads/mxj0ggtfppx-img-4930.jpg"
-        ],
-        "video": ""
-      },
-      {
         "titulo": "Noite Sem Lua",
         "ano": "2026",
         "tipo": "Curta-metragem",
@@ -123,7 +96,7 @@
       {
         "titulo": "Vendetta",
         "ano": "2026",
-        "tipo": "Exercício de faculdade",
+        "tipo": "Curta-metragem",
         "funcao": "Direção de Fotografia",
         "capa": "img/uploads/mxj0dvb93zf-b0a0015.jpg",
         "sinopse": "Em pós-produção. Curta-metragem universitário, realizado com recursos do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP.",
@@ -146,6 +119,33 @@
           "img/uploads/mxj0bydcqut-1998cam-2026-05-20-11-26-26-fn.jpg",
           "img/uploads/mxj0bygrvfi-1998cam-2026-05-20-09-54-48-fn.jpg",
           "img/uploads/mxj0byrfhel-b0a0015.jpg"
+        ],
+        "video": ""
+      },
+      {
+        "titulo": "Arthropoda",
+        "ano": "2025",
+        "tipo": "Curta-metragem documental",
+        "funcao": "Direção de Fotografia",
+        "capa": "img/uploads/mxj0fxezm0y-img-4927.jpg",
+        "sinopse": "Curta-metragem documental universitário, realizado com recursos do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP.",
+        "creditos": [
+          {
+            "rotulo": "Direção",
+            "valor": "Rafaela Cidral"
+          },
+          {
+            "rotulo": "Direção de Fotografia",
+            "valor": "Anabela Vargas"
+          }
+        ],
+        "stills": [
+          "img/uploads/mxj0ggknw5r-img-4929.jpg",
+          "img/uploads/mxj0ggp9sjt-7f6f9449-0d96-4597-8dd2-0422d88f284a.jpg",
+          "img/uploads/mxj0ggr48c3-img-4928.jpg",
+          "img/uploads/mxj0ggrr1d2-bac7d99b-2934-465e-8a74-a80195afc44a-sti.jpg",
+          "img/uploads/mxj0ggs2bdo-1828a459-8b1b-45c7-93f6-c95dd63bf777-sti.jpg",
+          "img/uploads/mxj0ggtfppx-img-4930.jpg"
         ],
         "video": ""
       }
