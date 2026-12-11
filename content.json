@@ -94,23 +94,32 @@
         "video": ""
       },
       {
-        "titulo": "Terceiro Projeto",
-        "ano": "2024",
+        "titulo": "Vendetta",
+        "ano": "2026",
         "tipo": "Exercício de faculdade",
         "funcao": "Direção de Fotografia",
-        "capa": "",
-        "sinopse": "Descrição curta do projeto.",
+        "capa": "img/uploads/mxj0dvb93zf-b0a0015.jpg",
+        "sinopse": "Em pós-produção. Curta-metragem universitário, realizado com recursos do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP.",
         "creditos": [
           {
             "rotulo": "Direção",
-            "valor": "Fulano"
+            "valor": "Rafaela Cidral"
           },
           {
             "rotulo": "Direção de Fotografia",
             "valor": "Anabela Vargas"
           }
         ],
-        "stills": [],
+        "stills": [
+          "img/uploads/mxj0by1na1a-img-4937.jpg",
+          "img/uploads/mxj0by3j0kd-img-4935.jpg",
+          "img/uploads/mxj0by589dc-img-4931.jpg",
+          "img/uploads/mxj0by71st1-img-4932.jpg",
+          "img/uploads/mxj0by8j1l6-img-4936.jpg",
+          "img/uploads/mxj0bydcqut-1998cam-2026-05-20-11-26-26-fn.jpg",
+          "img/uploads/mxj0bygrvfi-1998cam-2026-05-20-09-54-48-fn.jpg",
+          "img/uploads/mxj0byrfhel-b0a0015.jpg"
+        ],
         "video": ""
       }
     ]
