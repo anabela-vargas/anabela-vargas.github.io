@@ -154,7 +154,64 @@
   "bastidores": {
     "rotulo": "Bastidores",
     "titulo": "Atrás da *câmera*",
-    "fotos": []
+    "fotos": [
+      {
+        "src": "img/uploads/mxnmgjj0o61-noite-sem-lua-stills1-nick-eppinger-010.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmgjr9k3w-noite-sem-lua-stills1-nick-eppinger-038.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmgjzidts-noite-sem-lua-stills2-nick-eppinger-154.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmgk6z88y-noite-sem-lua-stills3-nick-eppinger-096.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmidyos10-1998cam-2026-05-20-11-26-26-fn.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmhtc1d4z-img-9225.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmidzkg2a-img-4937.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmhtg3enj-mg-9207.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmfb7avyo-img-2162.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmfbatv4j-img-2167.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmfbeczyy-img-2175.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmi3b1frh-18fc961d-59fd-483c-8406-864d0eb876df.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmidw6nft-1998cam-2026-05-20-09-54-48-fn.jpg",
+        "legenda": ""
+      },
+      {
+        "src": "img/uploads/mxnmin5zhro-1828a459-8b1b-45c7-93f6-c95dd63bf777-sti.jpg",
+        "legenda": ""
+      }
+    ]
   },
   "sobre": {
     "rotulo": "Sobre",
