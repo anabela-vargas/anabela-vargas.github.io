@@ -396,7 +396,7 @@ const ACOES = {
   },
   limpar: d => { set(d.path, ''); render(); },
   'novo-projeto': d => {
-    get(d.path).unshift({ titulo: 'Novo projeto', ano: String(new Date().getFullYear()), tipo: '', funcao: d.path.startsWith('assistentes') ? 'Assistência de Fotografia' : 'Direção de Fotografia', capa: '', sinopse: '', creditos: [{ rotulo: 'Direção', valor: '' }], stills: [], video: '' });
+    get(d.path).unshift({ titulo: 'Novo projeto', ano: String(new Date().getFullYear()), tipo: '', funcao: d.path.startsWith('assistentes') ? 'Assistência de Fotografia' : 'Direção de Fotografia', capa: '', sinopse: '', creditos: (d.path.startsWith('assistentes') ? ['Direção', 'Direção de Fotografia', 'Produção'] : ['Direção']).map(rotulo => ({ rotulo, valor: '' })), stills: [], video: '' });
     S.aberto = 0; render();
   },
   'novo-credito': d => { get(d.path).push({ rotulo: '', valor: '' }); render(); },
