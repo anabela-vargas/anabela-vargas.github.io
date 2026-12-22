@@ -226,5 +226,17 @@
         "url": "https://www.linkedin.com/in/anabela-vargas-442900381"
       }
     ]
+  },
+  "assistentes": {
+    "rotulo": "teste",
+    "titulo": "teste teste",
+    "itens": [
+      {
+        "nome": "teste",
+        "funcao": "1a assistente de teste",
+        "instagram": "@teste",
+        "foto": ""
+      }
+    ]
   }
 }
