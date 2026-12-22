@@ -237,7 +237,7 @@
         "tipo": "",
         "funcao": "2ª Assistente de Fotografia",
         "capa": "img/uploads/mxya1ae9zbl-img-3491.jpg",
-        "sinopse": "",
+        "sinopse": "Em Pós-Produção. Curta-metragem universitário, realizado para o TCC de Mauro Gruber.",
         "creditos": [
           {
             "rotulo": "Direção",
@@ -266,7 +266,7 @@
         "tipo": "Curta-Metragem",
         "funcao": "2ª Assistente de Fotografia",
         "capa": "img/uploads/mxy9vfbbkzc-img-4951.jpg",
-        "sinopse": "",
+        "sinopse": "Em Pós-Produção. Curta-metragem universitário, realizado com recursos do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP.",
         "creditos": [
           {
             "rotulo": "Direção",
@@ -314,7 +314,8 @@
         "titulo": "Computador Nº3",
         "ano": "2025",
         "tipo": "Curta-metragem",
-        "video": ""
+        "video": "",
+        "sinopse": "Curta-metragem universitário, realizado com recursos do curso de Bacharelado em Cinema e Audiovisual da Universidade Estadual do Paraná - Campus FAP."
       }
     ]
   }
