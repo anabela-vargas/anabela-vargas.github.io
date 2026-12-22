@@ -228,13 +228,13 @@
     ]
   },
   "assistentes": {
-    "rotulo": "teste",
-    "titulo": "teste teste",
+    "rotulo": "Assistências de foto",
+    "titulo": "Projetos *selecionados*",
     "itens": [
       {
-        "nome": "teste",
-        "funcao": "1a assistente de teste",
-        "instagram": "@teste",
+        "nome": "Mad Dog",
+        "funcao": "2a assistente de câmera",
+        "instagram": "",
         "foto": "img/uploads/mxxygkvj3sc-win-20250409-20-26-15-pro.jpg"
       }
     ]
