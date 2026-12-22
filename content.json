@@ -228,14 +228,93 @@
     ]
   },
   "assistentes": {
-    "rotulo": "Assistências de foto",
+    "rotulo": "Assistências de fotografia",
     "titulo": "Projetos *selecionados*",
     "itens": [
       {
+        "titulo": "Renascido Cão",
+        "ano": "2026",
+        "tipo": "",
+        "funcao": "2ª Assistente de Fotografia",
+        "capa": "img/uploads/mxya1ae9zbl-img-3491.jpg",
+        "sinopse": "",
+        "creditos": [
+          {
+            "rotulo": "Direção",
+            "valor": "Mauro Gruber"
+          },
+          {
+            "rotulo": "Direção de Fotografia",
+            "valor": "Ana Torres (uvinha)"
+          },
+          {
+            "rotulo": "",
+            "valor": ""
+          }
+        ],
+        "stills": [
+          "img/uploads/mxya2661lx0-img-3491.jpg",
+          "img/uploads/mxya267m9h7-img-3488.jpg",
+          "img/uploads/mxya268w7ug-img-3490.jpg",
+          "img/uploads/mxya26a9esk-img-3496.jpg"
+        ],
+        "video": ""
+      },
+      {
+        "titulo": "Mad Dog",
+        "ano": "2026",
+        "tipo": "Curta-Metragem",
+        "funcao": "2ª Assistente de Fotografia",
+        "capa": "img/uploads/mxy9vfbbkzc-img-4951.jpg",
+        "sinopse": "",
+        "creditos": [
+          {
+            "rotulo": "Direção",
+            "valor": "Lucas Longhi"
+          },
+          {
+            "rotulo": "Direção de Fotografia",
+            "valor": "Murilo Estival"
+          },
+          {
+            "rotulo": "",
+            "valor": ""
+          }
+        ],
+        "stills": [
+          "img/uploads/mxy9x8arhwd-img-4951.jpg",
+          "img/uploads/mxy9x8clcfw-img-4950.jpg",
+          "img/uploads/mxy9x8dkskv-img-4952.jpg",
+          "img/uploads/mxy9x8f5gi4-img-4954.jpg"
+        ],
+        "video": ""
+      },
+      {
         "nome": "Mad Dog",
-        "funcao": "2a assistente de câmera",
+        "funcao": "2ª assistente de câmera",
         "instagram": "",
-        "foto": "img/uploads/mxxygkvj3sc-win-20250409-20-26-15-pro.jpg"
+        "foto": "img/uploads/mxxygkvj3sc-win-20250409-20-26-15-pro.jpg",
+        "creditos": [
+          {
+            "rotulo": "Direção",
+            "valor": "Otávio Gondin e Enzo L. Muncinelli"
+          },
+          {
+            "rotulo": "Direção de Fotografia",
+            "valor": "Mauro Gruber"
+          }
+        ],
+        "stills": [
+          "img/uploads/mxy9ogxbub2-img-4958.jpg",
+          "img/uploads/mxy9ogubrlg-img-4955.jpg",
+          "img/uploads/mxy9ogvju2m-img-4956.jpg",
+          "img/uploads/mxy9ogwhfqz-img-4957.jpg"
+        ],
+        "capa": "img/uploads/mxya069fuk8-img-4958.jpg",
+        "titulo": "Computador Nº3",
+        "ano": "2025",
+        "tipo": "Curta-metragem",
+        "video": ""
       }
     ]
   }
