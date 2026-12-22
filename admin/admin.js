@@ -102,6 +102,8 @@ function normalizar(c) {
   c.projetos.itens.forEach(p => { p.creditos ??= []; p.stills ??= []; });
   c.bastidores ??= {}; c.bastidores.fotos ??= [];
   c.sobre.kit ??= []; c.contato.redes ??= [];
+  c.assistentes ??= { rotulo: 'Equipe', titulo: 'Assistentes de *foto*' };
+  c.assistentes.itens ??= [];
 }
 
 $('#login-form').addEventListener('submit', async e => {
@@ -255,6 +257,20 @@ const ABAS = {
       ${galeriaFotos('bastidores.fotos', { comLegenda: true })}
     </div>`],
 
+  assistentes: ['Assistentes', () => {
+    const itens = S.content.assistentes.itens;
+    return `
+    <h2>Assistentes de foto</h2><p class="dica">Use as setas para mudar a ordem. Sem ninguém cadastrado, a aba fica escondida no site.</p>
+    <div class="bloco"><div class="grade">${campo('Rótulo', 'assistentes.rotulo')}${campo('Título', 'assistentes.titulo', { dica: DICA_DESTAQUE })}</div></div>
+    ${itens.map((a, i) => `<div class="bloco">
+      <div class="botoes">${botoesOrdem('assistentes.itens', i, itens.length)}</div>
+      ${campoImagem('Foto', `assistentes.itens.${i}.foto`, { retrato: true })}
+      <div class="grade">${campo('Nome', `assistentes.itens.${i}.nome`)}${campo('Função', `assistentes.itens.${i}.funcao`, { ph: '1ª assistente de câmera' })}</div>
+      ${campo('Instagram (opcional)', `assistentes.itens.${i}.instagram`, { ph: '@usuario' })}
+    </div>`).join('')}
+    <button class="btn-add" data-acao="novo-assistente">+ Novo assistente</button>`;
+  }],
+
   sobre: ['Sobre', () => `
     <h2>Sobre</h2><p class="dica">Sua apresentação.</p>
     <div class="bloco">
@@ -390,6 +406,7 @@ const ACOES = {
     S.content.projetos.itens.unshift({ titulo: 'Novo projeto', ano: String(new Date().getFullYear()), tipo: '', funcao: 'Direção de Fotografia', capa: '', sinopse: '', creditos: [{ rotulo: 'Direção', valor: '' }], stills: [], video: '' });
     S.aberto = 0; render();
   },
+  'novo-assistente': () => { S.content.assistentes.itens.push({ nome: '', funcao: '', instagram: '', foto: '' }); render(); },
   'novo-credito': d => { get(d.path).push({ rotulo: '', valor: '' }); render(); },
   'nova-rede': () => { S.content.contato.redes.push({ nome: '', url: '' }); render(); },
   'cores-padrao': () => { S.content.cores = { ...CORES_PADRAO }; render(); },

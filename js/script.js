@@ -73,6 +73,22 @@ function render(c) {
   $('#bastidores').hidden = !fotos.length;
   $('#galeria').innerHTML = fotos.map((f, i) => frame(f.src, f.legenda || 'Bastidores', ` data-i="${i}"`, 'reveal')).join('');
 
+  // Assistentes de foto (some se não tiver ninguém com nome ou foto)
+  const assist = c.assistentes || {};
+  cabecalho('assistentes', { rotulo: assist.rotulo ?? 'Equipe', titulo: assist.titulo ?? 'Assistentes de *foto*' });
+  const pessoas = (assist.itens || []).filter(a => a.nome || a.foto);
+  $('#assistentes').hidden = !pessoas.length;
+  $('#assistentes-lista').innerHTML = pessoas.map(a => {
+    const v = (a.instagram || '').trim();
+    const user = v.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#]/)[0];
+    return `<li class="reveal">
+      ${frame(a.foto, a.nome)}
+      <h3>${esc(a.nome)}</h3>
+      <p>${esc(a.funcao)}</p>
+      ${user ? `<a href="https://instagram.com/${encodeURIComponent(user)}" target="_blank" rel="noopener">@${esc(user)}</a>` : ''}
+    </li>`;
+  }).join('');
+
   // Sobre
   cabecalho('sobre', c.sobre);
   $('#sobre-foto').innerHTML = img(c.sobre.foto, c.site.nome);
