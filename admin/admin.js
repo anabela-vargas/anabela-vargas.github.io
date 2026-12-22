@@ -257,10 +257,10 @@ const ABAS = {
       ${galeriaFotos('bastidores.fotos', { comLegenda: true })}
     </div>`],
 
-  assistentes: ['Assistentes', () => {
+  assistentes: ['Assistências', () => {
     const itens = S.content.assistentes.itens;
     return `
-    <h2>Assistentes de foto</h2><p class="dica">Use as setas para mudar a ordem. Sem ninguém cadastrado, a aba fica escondida no site.</p>
+    <h2>Assistências de foto</h2><p class="dica">Use as setas para mudar a ordem. Sem ninguém cadastrado, a aba fica escondida no site.</p>
     <div class="bloco"><div class="grade">${campo('Rótulo', 'assistentes.rotulo')}${campo('Título', 'assistentes.titulo', { dica: DICA_DESTAQUE })}</div></div>
     ${itens.map((a, i) => `<div class="bloco">
       <div class="botoes">${botoesOrdem('assistentes.itens', i, itens.length)}</div>
