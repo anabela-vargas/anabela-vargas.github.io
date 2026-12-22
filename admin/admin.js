@@ -102,8 +102,11 @@ function normalizar(c) {
   c.projetos.itens.forEach(p => { p.creditos ??= []; p.stills ??= []; });
   c.bastidores ??= {}; c.bastidores.fotos ??= [];
   c.sobre.kit ??= []; c.contato.redes ??= [];
-  c.assistentes ??= { rotulo: 'Equipe', titulo: 'Assistentes de *foto*' };
+  c.assistentes ??= {};
+  if ([undefined, 'Equipe'].includes(c.assistentes.rotulo)) c.assistentes.rotulo = 'Trabalhos';
+  if ([undefined, 'Assistentes de *foto*'].includes(c.assistentes.titulo)) c.assistentes.titulo = 'Assistências de *fotografia*';
   c.assistentes.itens ??= [];
+  c.assistentes.itens.forEach(p => { p.creditos ??= []; p.stills ??= []; });
 }
 
 $('#login-form').addEventListener('submit', async e => {
@@ -205,6 +208,28 @@ function galeriaFotos(path, { comLegenda = false } = {}) {
 }
 
 /* ---------------- Abas ---------------- */
+function listaProjetos(sec, nome) {
+    const itens = S.content[sec].itens;
+    return `
+    <h2>${nome}</h2><p class="dica">Clique num item para editar. Use as setas para mudar a ordem no site.</p>
+    <div class="bloco"><div class="grade">${campo('Rótulo', `${sec}.rotulo`)}${campo('Título', `${sec}.titulo`, { dica: DICA_DESTAQUE })}</div></div>
+    <div class="lista">
+      ${itens.map((p, i) => `
+        <div class="item${S.aberto === i ? ' aberto' : ''}">
+          <div class="item-topo">
+            <div class="miniatura" style="${p.capa ? `background-image:url('${esc(urlImagem(p.capa))}')` : ''}"></div>
+            <div class="info" data-acao="abrir" data-i="${i}">
+              <strong>${esc(p.titulo) || 'Sem título'}</strong>
+              <small>${[p.tipo, p.ano].filter(Boolean).map(esc).join(' · ')}</small>
+            </div>
+            <div class="botoes">${botoesOrdem(`${sec}.itens`, i, itens.length)}</div>
+          </div>
+          ${S.aberto === i ? editorProjeto(i, sec) : ''}
+        </div>`).join('')}
+      <button class="btn-add" data-acao="novo-projeto" data-path="${sec}.itens">+ ${sec === 'projetos' ? 'Novo projeto' : 'Nova assistência'}</button>
+    </div>`;
+}
+
 const ABAS = {
   inicio: ['Início', () => `
     <h2>Início</h2><p class="dica">A primeira tela do site e informações gerais.</p>
@@ -227,27 +252,9 @@ const ABAS = {
       <div class="video-previa" id="previa-reel">${previaVideo(S.content.reel.video)}</div>
     </div>`],
 
-  projetos: ['Projetos', () => {
-    const itens = S.content.projetos.itens;
-    return `
-    <h2>Projetos</h2><p class="dica">Clique num projeto para editar. Use as setas para mudar a ordem no site.</p>
-    <div class="bloco"><div class="grade">${campo('Rótulo', 'projetos.rotulo')}${campo('Título', 'projetos.titulo', { dica: DICA_DESTAQUE })}</div></div>
-    <div class="lista">
-      ${itens.map((p, i) => `
-        <div class="item${S.aberto === i ? ' aberto' : ''}">
-          <div class="item-topo">
-            <div class="miniatura" style="${p.capa ? `background-image:url('${esc(urlImagem(p.capa))}')` : ''}"></div>
-            <div class="info" data-acao="abrir" data-i="${i}">
-              <strong>${esc(p.titulo) || 'Sem título'}</strong>
-              <small>${[p.tipo, p.ano].filter(Boolean).map(esc).join(' · ')}</small>
-            </div>
-            <div class="botoes">${botoesOrdem('projetos.itens', i, itens.length)}</div>
-          </div>
-          ${S.aberto === i ? editorProjeto(i) : ''}
-        </div>`).join('')}
-      <button class="btn-add" data-acao="novo-projeto">+ Novo projeto</button>
-    </div>`;
-  }],
+  projetos: ['Projetos', () => listaProjetos('projetos', 'Projetos')],
+
+  assistentes: ['Assistências', () => listaProjetos('assistentes', 'Assistências')],
 
   bastidores: ['Bastidores', () => `
     <h2>Bastidores</h2><p class="dica">Fotos suas trabalhando no set. Sem fotos, a seção fica escondida.</p>
@@ -256,20 +263,6 @@ const ABAS = {
       <p class="dica">Dá para escolher várias de uma vez.</p>
       ${galeriaFotos('bastidores.fotos', { comLegenda: true })}
     </div>`],
-
-  assistentes: ['Assistências', () => {
-    const itens = S.content.assistentes.itens;
-    return `
-    <h2>Assistências de foto</h2><p class="dica">Use as setas para mudar a ordem. Sem ninguém cadastrado, a aba fica escondida no site.</p>
-    <div class="bloco"><div class="grade">${campo('Rótulo', 'assistentes.rotulo')}${campo('Título', 'assistentes.titulo', { dica: DICA_DESTAQUE })}</div></div>
-    ${itens.map((a, i) => `<div class="bloco">
-      <div class="botoes">${botoesOrdem('assistentes.itens', i, itens.length)}</div>
-      ${campoImagem('Foto', `assistentes.itens.${i}.foto`, { retrato: true })}
-      <div class="grade">${campo('Nome', `assistentes.itens.${i}.nome`)}${campo('Função', `assistentes.itens.${i}.funcao`, { ph: '1ª assistente de câmera' })}</div>
-      ${campo('Instagram (opcional)', `assistentes.itens.${i}.instagram`, { ph: '@usuario' })}
-    </div>`).join('')}
-    <button class="btn-add" data-acao="novo-assistente">+ Novo assistente</button>`;
-  }],
 
   sobre: ['Sobre', () => `
     <h2>Sobre</h2><p class="dica">Sua apresentação.</p>
@@ -315,8 +308,8 @@ const ABAS = {
   }],
 };
 
-function editorProjeto(i) {
-  const b = `projetos.itens.${i}`;
+function editorProjeto(i, sec) {
+  const b = `${sec}.itens.${i}`;
   const p = get(b);
   return `<div class="item-corpo">
     <div class="grade">${campo('Título', `${b}.titulo`)}${campo('Ano', `${b}.ano`)}</div>
@@ -392,21 +385,20 @@ const ACOES = {
   mover: d => {
     const lista = get(d.path), i = +d.i, j = i + +d.dir;
     [lista[i], lista[j]] = [lista[j], lista[i]];
-    if (d.path === 'projetos.itens' && S.aberto !== null) S.aberto = S.aberto === i ? j : S.aberto === j ? i : S.aberto;
+    if (d.path.endsWith('.itens') && S.aberto !== null) S.aberto = S.aberto === i ? j : S.aberto === j ? i : S.aberto;
     render();
   },
   remover: d => {
     if (d.semConfirmar === undefined && !confirm('Excluir este item?')) return;
     get(d.path).splice(+d.i, 1);
-    if (d.path === 'projetos.itens') S.aberto = null;
+    if (d.path.endsWith('.itens')) S.aberto = null;
     render();
   },
   limpar: d => { set(d.path, ''); render(); },
-  'novo-projeto': () => {
-    S.content.projetos.itens.unshift({ titulo: 'Novo projeto', ano: String(new Date().getFullYear()), tipo: '', funcao: 'Direção de Fotografia', capa: '', sinopse: '', creditos: [{ rotulo: 'Direção', valor: '' }], stills: [], video: '' });
+  'novo-projeto': d => {
+    get(d.path).unshift({ titulo: 'Novo projeto', ano: String(new Date().getFullYear()), tipo: '', funcao: d.path.startsWith('assistentes') ? 'Assistência de Fotografia' : 'Direção de Fotografia', capa: '', sinopse: '', creditos: [{ rotulo: 'Direção', valor: '' }], stills: [], video: '' });
     S.aberto = 0; render();
   },
-  'novo-assistente': () => { S.content.assistentes.itens.push({ nome: '', funcao: '', instagram: '', foto: '' }); render(); },
   'novo-credito': d => { get(d.path).push({ rotulo: '', valor: '' }); render(); },
   'nova-rede': () => { S.content.contato.redes.push({ nome: '', url: '' }); render(); },
   'cores-padrao': () => { S.content.cores = { ...CORES_PADRAO }; render(); },
