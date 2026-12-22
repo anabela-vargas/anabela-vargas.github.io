@@ -34,6 +34,16 @@ function cabecalho(id, sec) {
 
 let C; // conteúdo
 
+// cartões usados em Projetos e Assistências
+const cartoes = lista => lista.map((p, i) => `
+  <article class="projeto reveal" data-i="${i}" tabindex="0">
+    ${frame(p.capa, p.titulo)}
+    <h3>${esc(p.titulo)}</h3>
+    <div class="meta">${[p.tipo, p.funcao, p.ano].filter(Boolean).map(esc).join(' · ')}</div>
+  </article>`).join('');
+
+const assistencias = () => (C.assistentes?.itens || []).filter(p => p.titulo || p.capa);
+
 function render(c) {
   C = c;
   // Cores
@@ -60,12 +70,7 @@ function render(c) {
   cabecalho('projetos', c.projetos);
   const itens = c.projetos.itens || [];
   $('#projetos').hidden = !itens.length;
-  $('#grid').innerHTML = itens.map((p, i) => `
-    <article class="projeto reveal" data-i="${i}" tabindex="0">
-      ${frame(p.capa, p.titulo)}
-      <h3>${esc(p.titulo)}</h3>
-      <div class="meta">${[p.tipo, p.funcao, p.ano].filter(Boolean).map(esc).join(' · ')}</div>
-    </article>`).join('');
+  $('#grid').innerHTML = cartoes(itens);
 
   // Bastidores
   cabecalho('bastidores', c.bastidores);
@@ -73,21 +78,13 @@ function render(c) {
   $('#bastidores').hidden = !fotos.length;
   $('#galeria').innerHTML = fotos.map((f, i) => frame(f.src, f.legenda || 'Bastidores', ` data-i="${i}"`, 'reveal')).join('');
 
-  // Assistentes de foto (some se não tiver ninguém com nome ou foto)
+  // Assistências (funciona como Projetos; some se estiver vazia)
   const assist = c.assistentes || {};
-  cabecalho('assistentes', { rotulo: assist.rotulo ?? 'Equipe', titulo: assist.titulo ?? 'Assistentes de *foto*' });
-  const pessoas = (assist.itens || []).filter(a => a.nome || a.foto);
-  $('#assistentes').hidden = !pessoas.length;
-  $('#assistentes-lista').innerHTML = pessoas.map(a => {
-    const v = (a.instagram || '').trim();
-    const user = v.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#]/)[0];
-    return `<li class="reveal">
-      ${frame(a.foto, a.nome)}
-      <h3>${esc(a.nome)}</h3>
-      <p>${esc(a.funcao)}</p>
-      ${user ? `<a href="https://instagram.com/${encodeURIComponent(user)}" target="_blank" rel="noopener">@${esc(user)}</a>` : ''}
-    </li>`;
-  }).join('');
+  const tit = assist.titulo === 'Assistentes de *foto*' ? null : assist.titulo;
+  cabecalho('assistentes', { rotulo: assist.rotulo === 'Equipe' ? 'Trabalhos' : assist.rotulo ?? 'Trabalhos', titulo: tit ?? 'Assistências de *fotografia*' });
+  const trabalhos = assistencias();
+  $('#assistentes').hidden = !trabalhos.length;
+  $('#assistentes-lista').innerHTML = cartoes(trabalhos);
 
   // Sobre
   cabecalho('sobre', c.sobre);
@@ -116,8 +113,7 @@ function render(c) {
 
 /* ---------- Modal de projeto ---------- */
 const modal = $('#modal');
-function abrirProjeto(i) {
-  const p = C.projetos.itens[i];
+function abrirProjeto(p) {
   const creditos = (p.creditos || []).filter(c => c.rotulo || c.valor)
     .map(c => `<dt>${esc(c.rotulo)}</dt><dd>${esc(c.valor)}</dd>`).join('');
   $('#modal-conteudo').innerHTML = `
@@ -142,8 +138,11 @@ function fecharProjeto() {
   $('#modal-conteudo').innerHTML = ''; // para o vídeo
 }
 $('#fechar').onclick = fecharProjeto;
-$('#grid').addEventListener('click', e => { const a = e.target.closest('.projeto'); if (a) abrirProjeto(+a.dataset.i); });
-$('#grid').addEventListener('keydown', e => { const a = e.target.closest('.projeto'); if (a && e.key === 'Enter') abrirProjeto(+a.dataset.i); });
+[['#grid', () => C.projetos.itens], ['#assistentes-lista', assistencias]].forEach(([id, lista]) => {
+  const abrir = e => { const a = e.target.closest('.projeto'); if (a) abrirProjeto(lista()[+a.dataset.i]); };
+  $(id).addEventListener('click', abrir);
+  $(id).addEventListener('keydown', e => { if (e.key === 'Enter') abrir(e); });
+});
 
 /* ---------- Lightbox dos bastidores ---------- */
 const lightbox = $('#lightbox');
