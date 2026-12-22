@@ -128,10 +128,3 @@
   .projeto:focus-visible{outline:2px solid var(--musgo);outline-offset:6px}
   .lightbox{flex-direction:column}
   .lightbox .legenda{color:var(--menta);margin-top:1rem;font-size:.85rem;letter-spacing:.1em;text-align:center}
-
-/* Assistentes de foto */
-.assistentes{display:flex;flex-wrap:wrap;gap:2.5rem 1.5rem;list-style:none;padding:0}
-.assistentes li{width:min(100%,240px)}
-.assistentes .frame{aspect-ratio:4/5;margin-bottom:.9rem}
-.assistentes h3{color:var(--floresta)}
-.assistentes a{color:var(--musgo);font-weight:700}
